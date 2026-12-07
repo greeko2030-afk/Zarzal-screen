@@ -11,14 +11,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    strategy:
-      fail-fast: false
-      matrix:
-        minecraft: [
-          "1.21", "1.21.1", "1.21.2", "1.21.3", "1.21.4", "1.21.5",
-          "1.21.6", "1.21.7", "1.21.8", "1.21.9", "1.21.10", "1.21.11"
-        ]
-    name: build (${{ matrix.minecraft }})
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,6 +18,7 @@ jobs:
       - name: Set up JDK
         uses: actions/setup-java@v4
         with:
+          # The jar is compiled for Java 21 bytecode, which also runs on Java 25 (needed by 26.x).
           java-version: 21
           distribution: microsoft
 
@@ -35,16 +28,16 @@ jobs:
           gradle-version: "8.14"
 
       - name: Build
-        run: gradle build --no-daemon -Pminecraft_version=${{ matrix.minecraft }}
+        run: gradle build --no-daemon
 
       - name: Upload mod jar
         uses: actions/upload-artifact@v4
         with:
-          name: zoneres-mc${{ matrix.minecraft }}
+          name: zoneres
           path: build/libs/*.jar
           if-no-files-found: error
 
-      # Tag a commit like v0.1.0 to publish every jar as a GitHub Release.
+      # Tag a commit like v0.1.0 to publish the jar as a GitHub Release.
       - name: Create release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
