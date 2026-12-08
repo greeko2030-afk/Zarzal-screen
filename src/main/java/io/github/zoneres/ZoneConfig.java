@@ -4,6 +4,17 @@ package io.github.zoneres;
 public class ZoneConfig {
     public boolean enabled = true;
 
+    // ---- Fixed render scale mode ----
+    public RenderMode mode = RenderMode.FIXED;
+    /** The game renders at this height; the picture is then stretched to the real window. */
+    public int fixedHeight = 710;
+    public UpscaleFilter upscaleFilter = UpscaleFilter.LINEAR;
+    /**
+     * true  = menus/HUD are drawn at the real window resolution (stay sharp, follow the in-game GUI Scale option).
+     * false = menus/HUD are drawn inside the low-res picture too (mouse is converted by FixedScale).
+     */
+    public boolean guiAtNativeResolution = true;
+
     // Large box (outer edge of the 480p ring)
     public float largeW = 0.85f, largeH = 0.75f;
     // Medium box (outer edge of the 720p ring)
