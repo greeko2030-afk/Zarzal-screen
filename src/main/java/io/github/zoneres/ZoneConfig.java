@@ -6,15 +6,11 @@ public class ZoneConfig {
 
     // ---- Fixed render scale mode ----
     public RenderMode mode = RenderMode.FIXED;
-    /** The game renders at this height; the picture is then stretched to the real window. */
+    /** The world renders at this height; the picture is then stretched to the real window. */
     public int fixedHeight = 710;
     public UpscaleFilter upscaleFilter = UpscaleFilter.LINEAR;
-    /**
-     * true  = menus/HUD are drawn at the real window resolution (stay sharp, follow the in-game GUI Scale option).
-     * false = menus/HUD are drawn inside the low-res picture too (mouse is converted by FixedScale).
-     */
-    public boolean guiAtNativeResolution = true;
 
+    // ---- Zone mode (layout maths only, render hook not implemented yet) ----
     // Large box (outer edge of the 480p ring)
     public float largeW = 0.85f, largeH = 0.75f;
     // Medium box (outer edge of the 720p ring)
@@ -28,7 +24,7 @@ public class ZoneConfig {
     public int outerHeight = 480;
     public int peripheryHeight = 240;
 
-    // Soft edge between zones, in screen pixels, so borders do not look like hard steps
+    // Soft edge between zones, in screen pixels
     public int blendPixels = 24;
 
     public int heightFor(ResolutionZone z) {
